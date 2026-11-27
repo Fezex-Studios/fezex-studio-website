@@ -1,5 +1,5 @@
-﻿
-import { LinkItem } from "@/types/FooterLinkItem.type";
+﻿import { LinkItem } from "@/types/FooterLinkItem.type";
+
 
 export const footerSections: Record<
     string,

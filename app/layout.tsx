@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     siteName: "Fezex Studio",
     images: [
       {
-        url: "/og-image.png",
+        url: "../public/fezex-social-1200x630.png",
         width: 1200,
         height: 630,
         alt: "Fezex Studio - Game Development Software",
