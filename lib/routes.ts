@@ -1,19 +1,16 @@
-﻿// In your routes.ts file, make sure you have:
 export const ROUTE_PATHS = {
-
-    COMPANY: {
-        HOME: "/",
-        ABOUT: "/company/about-us",
-        CONTACT: "/company/contact-us",
-        PRIVACY: "/company/privacy-policy",
-        NEWSUPDATES: "/company/news-updates",
-        TOURNAMENTS: "/company/tournaments",
-        TEAMS: "/company/esports-teams",
-        STREAMS: "/arsha/streams",
-
-    },
-    SERVICES: {
-        DEDICATED_HOSTING: "/services/dedicated-hosting",
-        AXIOM_CORE: "/services/axiom-core"
-    }
+  HOME: "/",
+  ABOUT: "/about",
+  BLOG: "/blog",
+  CAREERS: "/careers",
+  CONTACT: "/contact-us",
+  DEVELOPER_TOOLS: "/developer-tools",
+  DOCUMENTATION: "/documentation",
+  DOWNLOADS: "/downloads",
+  GAME_KITS: "/game-kits",
+  PRIVACY_POLICY: "/privacy-policy",
+  SOFTWARE: "/software",
+  SUPPORT: "/support",
+  TEAM: "/team",
+  TERMS_OF_SERVICE: "/tos",
 } as const;

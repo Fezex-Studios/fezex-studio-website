@@ -1,7 +1,7 @@
-import React from 'react'
+import { Blocks, Code2, HeartHandshake, Lightbulb } from "lucide-react";
 
-export default function page() {
-  return (
-    <div>Welcome to About</div>
-  )
+import { FeatureCard, LinkButton, PageHero, PageSection, SectionHeading } from "@/components/site/PagePrimitives";
+
+export default function AboutPage() {
+  return <><PageHero eyebrow="ABOUT FEZEX STUDIO" title="The building blocks behind better games." description="We create practical software for the people doing the work: game developers who need strong foundations without extra complexity."><LinkButton href="/contact-us">Work with us</LinkButton></PageHero><PageSection><div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-end"><SectionHeading eyebrow="OUR APPROACH" title="Useful from the first commit." description="Fezex Studio focuses on the parts of game development that are repeated across projects. We turn those patterns into systems that are clear to adopt, easy to extend, and built to last." /><div className="grid gap-4 sm:grid-cols-2"><div className="rounded-2xl border border-primary/20 bg-primary/5 p-6"><p className="text-4xl font-bold text-primary">01</p><p className="mt-4 font-semibold">Solve real friction</p><p className="mt-2 text-sm leading-6 text-muted-foreground">Every product begins with a concrete developer workflow.</p></div><div className="rounded-2xl border border-border bg-card p-6"><p className="text-4xl font-bold">02</p><p className="mt-4 font-semibold">Keep it adaptable</p><p className="mt-2 text-sm leading-6 text-muted-foreground">Good foundations leave room for the game you want to make.</p></div></div></div></PageSection><PageSection className="border-t border-border/60"><SectionHeading eyebrow="WHAT GUIDES US" title="A small set of engineering values." description="Our work is shaped by clarity, useful constraints, and respect for a developer’s time." /><div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4"><FeatureCard icon={Code2} title="Developer first" description="Make the everyday path straightforward." /><FeatureCard icon={Blocks} title="Composable" description="Systems should fit together without locking teams in." /><FeatureCard icon={Lightbulb} title="Practical" description="Choose useful solutions over impressive complexity." /><FeatureCard icon={HeartHandshake} title="Collaborative" description="Listen closely and build with real teams in mind." /></div></PageSection></>;
 }

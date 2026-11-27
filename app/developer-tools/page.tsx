@@ -1,0 +1,7 @@
+import { Braces, Gauge, Terminal } from "lucide-react";
+
+import { FeatureCard, LinkButton, PageHero, PageSection, SectionHeading } from "@/components/site/PagePrimitives";
+
+export default function DeveloperToolsPage() {
+  return <><PageHero eyebrow="DEVELOPER TOOLS" title="Small tools. Less friction." description="Purpose built utilities that simplify common workflows and help game developers stay focused on the work that matters."><LinkButton href="/documentation" secondary>Read the documentation</LinkButton></PageHero><PageSection><SectionHeading eyebrow="DESIGNED FOR THE DAILY WORK" title="Tools should make the next step obvious." description="We focus on repeatable tasks where a thoughtful interface and a dependable system can save time every day." /><div className="mt-10 grid gap-5 md:grid-cols-3"><FeatureCard icon={Terminal} title="Workflow utilities" description="Make routine project work simpler, more visible, and easier to repeat." items={["Clear inputs and outputs", "Practical defaults"]} /><FeatureCard icon={Braces} title="Integration ready" description="Fit tools into existing development environments without unnecessary ceremony." items={["Composable behavior", "Useful extension points"]} /><FeatureCard icon={Gauge} title="Built for momentum" description="Reduce the small interruptions that slow a team down over time." items={["Fast feedback", "Low setup overhead"]} /></div></PageSection></>;
+}

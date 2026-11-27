@@ -122,7 +122,7 @@ const Navbar = () => {
                     <div className="mx-auto flex h-[68px] max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
                         {/* Brand */}
                         <Link
-                            href={ROUTE_PATHS.COMPANY.HOME}
+                            href={ROUTE_PATHS.HOME}
                             className="group flex shrink-0 items-center gap-3"
                             aria-label="Fezex Studio home"
                         >

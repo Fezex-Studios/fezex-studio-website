@@ -10,7 +10,7 @@ export const footerSections: Record<
         links: [
             { name: "About Fezex", href: "/about" },
             { name: "Our Team", href: "/team" },
-            { name: "Careers", href: "/careers", badge: "Hiring" },
+            { name: "Careers", href: "/careers" },
             { name: "Contact", href: "/contact-us" },
         ],
     },
@@ -21,17 +21,17 @@ export const footerSections: Record<
             { name: "Game Kits", href: "/game-kits" },
             { name: "Developer Tools", href: "/developer-tools" },
             { name: "Software", href: "/software" },
-            { name: "Product Roadmap", href: "/roadmap" },
+            { name: "Downloads", href: "/downloads" },
         ],
     },
 
     developers: {
         title: "Developers",
         links: [
-            { name: "Documentation", href: "/docs" },
-            { name: "Getting Started", href: "/docs/getting-started" },
-            { name: "Tutorials", href: "/tutorials" },
-            { name: "Changelog", href: "/changelog" },
+            { name: "Documentation", href: "/documentation" },
+            { name: "Game Kits", href: "/game-kits" },
+            { name: "Developer Tools", href: "/developer-tools" },
+            { name: "Downloads", href: "/downloads" },
             { name: "Support", href: "/support" },
         ],
     },
@@ -40,9 +40,9 @@ export const footerSections: Record<
         title: "Resources",
         links: [
             { name: "Blog", href: "/blog" },
-            { name: "Engineering", href: "/engineering" },
-            { name: "Community", href: "/community" },
-            { name: "Downloads", href: "/downloads" },
+            { name: "About", href: "/about" },
+            { name: "Our Team", href: "/team" },
+            { name: "Contact", href: "/contact-us" },
         ],
     },
 
@@ -50,8 +50,7 @@ export const footerSections: Record<
         title: "Legal",
         links: [
             { name: "Privacy Policy", href: "/privacy-policy" },
-            { name: "Terms of Service", href: "/terms" },
-            { name: "Cookie Policy", href: "/cookies" },
+            { name: "Terms of Service", href: "/tos" },
         ],
     },
 };

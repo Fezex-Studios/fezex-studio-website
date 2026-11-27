@@ -157,7 +157,7 @@ export default function Footer() {
                         {/* Call to action */}
                         <div className="relative flex flex-col justify-center rounded-xl border border-border/60 bg-background/70 p-6 sm:p-7">
                             <span className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                                Let's build something
+                                Let&apos;s build something
                             </span>
 
                             <h3 className="text-2xl font-semibold tracking-tight">
@@ -165,7 +165,7 @@ export default function Footer() {
                             </h3>
 
                             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                                Get in touch and let's talk about what you're building.
+                                Get in touch and let&apos;s talk about what you&apos;re building.
                             </p>
 
                             <Link
