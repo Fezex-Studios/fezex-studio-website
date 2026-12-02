@@ -1,24 +1,36 @@
-﻿
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
+import { Suspense } from "react";
 
 import { requireAuth } from "@/lib/auth-server";
 import { ROUTE_PATHS } from "@/lib/routes";
 
 export const instant = false;
 
-export default async function AccountLayout({
-                                                children,
-                                            }: {
+async function AuthenticatedAccount({
+                                        children,
+                                    }: {
     children: ReactNode;
 }) {
     await requireAuth({
         redirectTo: ROUTE_PATHS.AUTH.SIGN_IN,
     });
 
+    return children;
+}
+
+export default function AccountLayout({
+                                          children,
+                                      }: {
+    children: ReactNode;
+}) {
     return (
         <div className="min-h-screen bg-background text-foreground">
             <main className="flex min-h-screen flex-1 flex-col overflow-auto">
-                {children}
+                <Suspense fallback={<div className="min-h-screen" />}>
+                    <AuthenticatedAccount>
+                        {children}
+                    </AuthenticatedAccount>
+                </Suspense>
             </main>
         </div>
     );
