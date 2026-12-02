@@ -12,7 +12,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 
 // Icons
@@ -26,6 +25,7 @@ import {
     ShieldCheck,
     Sparkles
 } from "lucide-react";
+import {Separator} from "@base-ui/react";
 
 function VerifyEmailForm() {
     const router = useRouter();
@@ -336,7 +336,7 @@ function VerifyEmailForm() {
                                 </div>
                                 <div className="relative flex justify-center text-xs uppercase">
                                     <span className="bg-background px-2 text-muted-foreground">
-                                        Didn't receive the code?
+                                        Didn&#39;t receive the code?
                                     </span>
                                 </div>
                             </div>
