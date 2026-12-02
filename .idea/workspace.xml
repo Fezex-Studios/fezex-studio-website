@@ -5,8 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6f5c7176-d23a-41b5-8b5c-7b6a09991144" name="Changes" comment=".gitignore update">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hooks/testapi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/hooks/testapi.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/auth-server.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth-server.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -204,7 +205,7 @@
       <workItem from="1796184038485" duration="1282000" />
       <workItem from="1796189946651" duration="11505000" />
       <workItem from="1796202839066" duration="5395000" />
-      <workItem from="1796209579314" duration="13117000" />
+      <workItem from="1796209579314" duration="13423000" />
     </task>
     <task id="LOCAL-00001" summary="page under development">
       <option name="closed" value="true" />

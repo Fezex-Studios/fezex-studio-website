@@ -1,23 +1,28 @@
 ﻿
-import { cache } from "react";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 
-const APP_URL = (
-    process.env.NEXT_PUBLIC_APP_URL ||
-    "http://localhost:3000"
+const BACKEND_URL = (
+    process.env.NEXT_PUBLIC_API_URL ||
+    "http://localhost:3001"
 ).replace(/\/+$/, "");
 
-export const getSession = cache(async () => {
-    try {
-        const cookieStore = await cookies();
+export async function getSession() {
+    // Ensure this runs at request time, not during prerendering.
+    await connection();
 
+    // Read the incoming request's authentication cookies.
+    const cookieStore = await cookies();
+    const cookieString = cookieStore.toString();
+
+    try {
         const response = await fetch(
-            `${APP_URL}/api/auth/get-session`,
+            `${BACKEND_URL}/api/auth/get-session`,
             {
                 method: "GET",
                 headers: {
-                    Cookie: cookieStore.toString(),
+                    Cookie: cookieString,
                 },
                 cache: "no-store",
                 signal: AbortSignal.timeout(15000),
@@ -41,7 +46,7 @@ export const getSession = cache(async () => {
         console.error("Session fetch error:", error);
         return null;
     }
-});
+}
 
 export async function requireAuth(options?: {
     requireEmailVerified?: boolean;

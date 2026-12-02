@@ -1,7 +1,7 @@
 
-import { ProfileFormData } from "@/types/Profile/profileFormatData";
+import type { ProfileFormData } from "@/types/Profile/profileFormatData";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = "/api/backend";
 
 async function handleResponse<T>(res: Response): Promise<T> {
     const data = await res.json().catch(() => ({}));
@@ -28,7 +28,10 @@ export async function getProfile() {
 export async function getPublicProfile(username: string) {
     const res = await fetch(
         `${API_URL}/profile/${encodeURIComponent(username)}`,
-        { cache: "no-store" }
+        {
+            method: "GET",
+            cache: "no-store",
+        }
     );
 
     if (res.status === 404) return null;
@@ -73,7 +76,10 @@ export async function changeEmail(
 }
 
 export async function testAPIRequest() {
-    const res = await fetch(`${API_URL}/test`);
+    const res = await fetch(`${API_URL}/test`, {
+        credentials: "include",
+        cache: "no-store",
+    });
 
     if (res.status === 404) return null;
 
