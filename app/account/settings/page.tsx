@@ -3,11 +3,7 @@
 
 import * as React from "react";
 
-import {
-    useOwnProfile,
-    useUpdateProfile,
-} from "@/hooks/useProfile";
-
+import { useOwnProfile } from "@/hooks/useProfile";
 import { useChangePassword } from "@/hooks/useChangePassword";
 import { useChangeEmail } from "@/hooks/useChangeEmail";
 
@@ -18,12 +14,6 @@ export default function SettingsPage() {
         error,
         refetch,
     } = useOwnProfile();
-
-    const {
-        save,
-        saving,
-        error: saveError,
-    } = useUpdateProfile();
 
     const {
         changePassword,
@@ -75,15 +65,10 @@ export default function SettingsPage() {
     }
 
     async function handlePasswordChange() {
-        const result = await changePassword(
-            currentPassword,
-            newPassword
-        );
+        await changePassword(currentPassword, newPassword);
 
-        if (result !== false) {
-            setCurrentPassword("");
-            setNewPassword("");
-        }
+        setCurrentPassword("");
+        setNewPassword("");
     }
 
     return (
@@ -124,10 +109,6 @@ export default function SettingsPage() {
 
                             <p className="text-sm text-white/50">
                                 Current name: {profile?.displayName}
-                            </p>
-
-                            <p className="text-sm text-white/50">
-                                Current email: {profile?.email}
                             </p>
                         </section>
 
@@ -255,12 +236,6 @@ export default function SettingsPage() {
                                 </p>
                             )}
                         </section>
-
-                        {saveError && (
-                            <p className="text-red-500 text-sm">
-                                {saveError}
-                            </p>
-                        )}
 
                     </div>
                 </div>
