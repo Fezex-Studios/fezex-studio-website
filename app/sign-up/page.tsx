@@ -44,7 +44,7 @@ function SignUpForm() {
         async function checkSession(){
             const {data} = await authClient.getSession();
             if(data?.user){
-                const redirectTo = searchParams.get("from") ?? ROUTE_PATHS.ARSHAAPP.DASHBOARD;
+                const redirectTo = searchParams.get("from") ?? ROUTE_PATHS.ACCOUNT.DASHBOARD;
                 router.replace(redirectTo);
             }
         }
