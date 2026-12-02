@@ -1,48 +1,81 @@
 
+import { ProfileFormData } from "@/types/Profile/profileFormatData";
 
-export async function getProfile(){
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/profile/me`,
-        {
-            credentials:"include",
-        })
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+async function handleResponse<T>(res: Response): Promise<T> {
+    const data = await res.json().catch(() => ({}));
+
     if (!res.ok) {
-        throw new Error("Fail to Load Profile");
+        throw new Error(
+            data.message || data.error || "Something went wrong"
+        );
     }
-    return res.json();
+
+    return data as T;
 }
 
+export async function getProfile() {
+    const res = await fetch(`${API_URL}/profile/me`, {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+    });
+
+    return handleResponse<ProfileFormData>(res);
+}
 
 export async function getPublicProfile(username: string) {
     const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/profile/${username}`,
+        `${API_URL}/profile/${encodeURIComponent(username)}`,
         { cache: "no-store" }
-    )
+    );
 
-    if (res.status === 404) return null
-    if (!res.ok) throw new Error("Failed to load profile")
+    if (res.status === 404) return null;
 
-    return res.json()
+    return handleResponse<ProfileFormData>(res);
 }
-
-import { ProfileFormData } from "@/types/Profile/profileFormatData"
 
 export async function updateProfile(data: Partial<ProfileFormData>) {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/profile`, {
+    const res = await fetch(`${API_URL}/profile`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include", // sends the session cookie
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
         body: JSON.stringify(data),
-    })
+    });
 
-    if (res.status === 404) return null
-    if (!res.ok) throw new Error("Failed to update profile")
-
-    return res.json()
+    return handleResponse<{ ok: boolean }>(res);
 }
 
-export async function testAPIRequest(){
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/test`,)
-    if (res.status === 404) return null
-    if (!res.ok) throw new Error("Failed to load test")
-    return res.json()
+export async function changeEmail(
+    newEmail: string,
+    currentPassword: string
+) {
+    const res = await fetch(`${API_URL}/profile/email`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+            newEmail,
+            currentPassword,
+        }),
+    });
+
+    return handleResponse<{
+        ok: boolean;
+        message: string;
+        email: string;
+    }>(res);
+}
+
+export async function testAPIRequest() {
+    const res = await fetch(`${API_URL}/test`);
+
+    if (res.status === 404) return null;
+
+    return handleResponse(res);
 }
