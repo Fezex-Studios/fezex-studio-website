@@ -3,34 +3,40 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-const BACKEND_URL =
-    process.env.BETTER_AUTH_URL ||
-    process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
-    "http://localhost:3001";
+const APP_URL = (
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "http://localhost:3000"
+).replace(/\/+$/, "");
 
 export const getSession = cache(async () => {
-    const cookieStore = await cookies();
-    const cookieString = cookieStore.toString();
-
     try {
-        const res = await fetch(
-            `${BACKEND_URL}/api/auth/get-session`,
+        const cookieStore = await cookies();
+
+        const response = await fetch(
+            `${APP_URL}/api/auth/get-session`,
             {
                 method: "GET",
                 headers: {
-                    Cookie: cookieString,
+                    Cookie: cookieStore.toString(),
                 },
                 cache: "no-store",
-                signal: AbortSignal.timeout(10000),
+                signal: AbortSignal.timeout(15000),
             }
         );
 
-        if (!res.ok) {
-            console.error("Session fetch failed:", res.status);
+        if (!response.ok) {
+            console.error(
+                "Session fetch failed:",
+                response.status,
+                await response.text()
+            );
+
             return null;
         }
 
-        return await res.json();
+        const session = await response.json();
+
+        return session?.user ? session : null;
     } catch (error) {
         console.error("Session fetch error:", error);
         return null;
@@ -47,7 +53,10 @@ export async function requireAuth(options?: {
         redirect(options?.redirectTo || "/sign-in");
     }
 
-    if (options?.requireEmailVerified && !session.user.emailVerified) {
+    if (
+        options?.requireEmailVerified &&
+        !session.user.emailVerified
+    ) {
         redirect("/sign-in");
     }
 
