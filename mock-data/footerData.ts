@@ -28,7 +28,7 @@ export const footerSections: Record<
     developers: {
         title: "Developers",
         links: [
-            { name: "Documentation", href: "/documentation" },
+            { name: "Documentation", href: "/resources" },
             { name: "Game Kits", href: "/game-kits" },
             { name: "Developer Tools", href: "/developer-tools" },
             { name: "Downloads", href: "/downloads" },

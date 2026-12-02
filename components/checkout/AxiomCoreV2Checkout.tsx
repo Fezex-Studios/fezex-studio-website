@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 const inclusions = [
   "AxiomCoreV2 commercial license",
   "Versioned product downloads",
-  "Product documentation access",
+  "Product resources access",
   "Direct studio support channel",
 ];
 

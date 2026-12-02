@@ -1,7 +1,5 @@
-
 import {
   BookOpen,
-  Download,
   LifeBuoy,
   Newspaper,
 } from "lucide-react";
@@ -20,10 +18,10 @@ export default function ResourcesPage() {
         <PageHero
             eyebrow="RESOURCES"
             title="Everything you need to build."
-            description="Explore product documentation, releases, updates, and support resources to help you get the most out of Fezex Studio products."
+            description="Find product documentation, developer support, and the latest updates for Fezex Studio products."
         >
-          <LinkButton href="/support" secondary>
-            Get support
+          <LinkButton href="/resources/documentation" secondary>
+            Browse documentation
           </LinkButton>
         </PageHero>
 
@@ -31,7 +29,7 @@ export default function ResourcesPage() {
           <SectionHeading
               eyebrow="RESOURCE CENTER"
               title="Find what you're looking for."
-              description="Access the resources you need to explore, install, learn, and get help with Fezex Studio products."
+              description="Access documentation, connect with our developer community, and stay up to date with Fezex Studio."
           />
 
           <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -39,28 +37,21 @@ export default function ResourcesPage() {
                 icon={BookOpen}
                 title="Product Documentation"
                 description="Explore dedicated documentation websites for installation, configuration, tutorials, and technical references."
-                href={"/doc-lists"}
-            />
-
-            <FeatureCard
-                icon={Download}
-                title="Downloads & Releases"
-                description="Find product downloads, available versions, release information, and updates."
-                href={"/downloads"}
+                href="/resources/documentation"
             />
 
             <FeatureCard
                 icon={LifeBuoy}
-                title="Support"
-                description="Get assistance with product questions, technical issues, and troubleshooting."
-                href={"/support"}
+                title="Developer Support"
+                description="Connect with the Fezex Studio community on Discord for assistance, technical discussions, and troubleshooting."
+                href="/support"
             />
 
             <FeatureCard
                 icon={Newspaper}
                 title="Changelog"
-                description="Stay informed about new features, improvements, fixes, and changes across our products."
-                href={"/channel-log"}
+                description="Stay informed about new features, improvements, bug fixes, and changes across our products."
+                href="/changelog"
             />
           </div>
         </PageSection>
@@ -68,18 +59,16 @@ export default function ResourcesPage() {
         <PageSection className="border-t border-border/60">
           <div className="rounded-2xl border border-border bg-card p-8 sm:p-10">
             <p className="text-xs font-semibold tracking-[0.18em] text-primary">
-              PRODUCT DOCUMENTATION
+              BUILD WITH FEZEX
             </p>
 
             <h2 className="mt-3 text-2xl font-semibold">
-              Every product has its own documentation.
+              The tools and resources to bring your ideas to life.
             </h2>
 
             <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
-              Our products have dedicated documentation websites designed
-              around their individual features, workflows, and technical
-              requirements. Visit the documentation for the product you're
-              working with to find the information you need.
+              Explore our game development kits and developer tools, each
+              designed to simplify workflows and help you build better software.
             </p>
 
             <div className="mt-6">
