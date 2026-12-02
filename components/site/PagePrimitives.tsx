@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type React from "react";
-import type { LucideIcon } from "lucide-react";
+import {ArrowUpRight, LucideIcon} from "lucide-react";
 import { ArrowRight, Check } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -43,17 +43,40 @@ export function SectionHeading({ eyebrow, title, description }: Omit<PageHeroPro
   );
 }
 
-export function FeatureCard({ icon: Icon, title, description, items }: { icon: LucideIcon; title: string; description: string; items?: string[] }) {
-  return (
-    <Card className="border border-border/70 bg-card/70 shadow-sm backdrop-blur-sm">
-      <CardContent className="pt-6">
-        <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" /></div>
-        <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-        <p className="mt-2 leading-7 text-muted-foreground">{description}</p>
-        {items?.length ? <ul className="mt-5 space-y-2.5 text-sm text-muted-foreground">{items.map((item) => <li key={item} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{item}</li>)}</ul> : null}
-      </CardContent>
-    </Card>
-  );
+export function FeatureCard({icon: Icon, title, description, items, href,}: { icon: LucideIcon; title: string; description: string; items?: string[]; href?: string;
+}) {
+    return (
+        <Card className="border border-border/70 bg-card/70 shadow-sm backdrop-blur-sm">
+            <CardContent className="pt-6">
+                <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="size-5" />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 leading-7 text-muted-foreground">
+                    {description}
+                </p>
+                {items?.length ? (
+                    <ul className="mt-5 space-y-2.5 text-sm text-muted-foreground">
+                        {items.map((item) => (
+                            <li key={item} className="flex gap-2">
+                                <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                ) : null}
+                {href && (
+                    <Link
+                        href={href}
+                        className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+                    >
+                        Explore
+                        <ArrowUpRight className="size-4" />
+                    </Link>
+                )}
+            </CardContent>
+        </Card>
+    );
 }
 
 export function LinkButton({ href, children, secondary = false }: { href: string; children: React.ReactNode; secondary?: boolean }) {

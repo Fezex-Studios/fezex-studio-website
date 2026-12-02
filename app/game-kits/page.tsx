@@ -58,7 +58,20 @@ export default function GameKitsPage() {
     </PageSection>
 
     <PageSection className="border-t border-border/60">
-      <div className="grid gap-8 rounded-2xl border border-border bg-card p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center"><div><div className="flex items-center gap-2 text-primary"><Gamepad2 className="size-4" /><p className="text-xs font-semibold tracking-[0.18em]">BUILT FOR MMO DEVELOPERS</p></div><h2 className="mt-3 text-3xl font-semibold tracking-tight">Find the right starting point for your world.</h2><p className="mt-4 max-w-2xl leading-7 text-muted-foreground">Contact the studio for release availability, documentation, and help choosing between AxiomCore and AxiomCoreV2.</p></div><LinkButton href="/contact-us" secondary>Talk to the team</LinkButton></div>
+      <div className="grid gap-8 rounded-2xl border border-border bg-card p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div><div className="flex items-center gap-2 text-primary">
+          <Gamepad2 className="size-4" />
+          <p className="text-xs font-semibold tracking-[0.18em]">
+            BUILT FOR MMO DEVELOPERS
+          </p>
+        </div>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+          Find the right starting point for your world.
+          </h2>
+          <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+          Contact the studio for release availability, documentation, and help choosing between AxiomCore and AxiomCoreV2.
+        </p>
+      </div><LinkButton href="/contact-us" secondary>Talk to the team</LinkButton></div>
     </PageSection>
   </>;
 }

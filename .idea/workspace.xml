@@ -4,7 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6f5c7176-d23a-41b5-8b5c-7b6a09991144" name="Changes" comment="page under development" />
+    <list default="true" id="6f5c7176-d23a-41b5-8b5c-7b6a09991144" name="Changes" comment=".gitignore update">
+      <change afterPath="$PROJECT_DIR$/app/services/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/documentation/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/documentation/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/game-kits/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/game-kits/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/footer/Footer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/footer/Footer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/site/PagePrimitives.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/site/PagePrimitives.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mock-data/primaryNavData.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mock-data/primaryNavData.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,6 +24,13 @@
   <component name="EmbeddingIndexingInfo">
     <option name="cachedIndexableFilesCount" value="22" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript JSX File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -26,7 +44,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/Fezex-Studios/fezex-studio-website.git&quot;,
-    &quot;accountId&quot;: &quot;03b8108f-2f70-43fc-b3d1-4f17f777ce88&quot;
+    &quot;accountId&quot;: &quot;86a8a0e1-a3ce-4d89-826e-490becea8123&quot;
   }
 }</component>
   <component name="McpProjectServerCommands">
@@ -35,61 +53,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.037432136255389" />
-      <entry key="MS500" value="2.1265176894539013" />
-      <entry key="S2" value="4.127473939746003" />
-      <entry key="S5" value="5.889998361188331" />
-      <entry key="S10" value="8.470298687926753" />
-      <entry key="S30" value="14.425239973947827" />
-      <entry key="S60" value="17.790123290739743" />
-      <entry key="M2" value="20.096693712924765" />
-      <entry key="M5" value="21.755734363295694" />
-      <entry key="M10" value="22.362957346959902" />
-      <entry key="M15" value="22.571905455175017" />
-      <entry key="M30" value="22.784230885867178" />
-      <entry key="H1" value="22.891680778836662" />
-      <entry key="H2" value="22.94573119296476" />
-      <entry key="H4" value="22.97283823075199" />
-      <entry key="D1" value="22.995469231993923" />
-      <entry key="W1" value="22.99935265413413" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000596106119015" />
+      <entry key="S2" value="1.1160718268648038" />
+      <entry key="S5" value="1.851862092607572" />
+      <entry key="S10" value="3.080874386929571" />
+      <entry key="S30" value="5.650500700314813" />
+      <entry key="S60" value="7.003219313750596" />
+      <entry key="M2" value="7.972590628997228" />
+      <entry key="M5" value="11.06165286063169" />
+      <entry key="M10" value="17.406372438010266" />
+      <entry key="M15" value="22.97895406746306" />
+      <entry key="M30" value="37.93729451803553" />
+      <entry key="H1" value="58.469521610099605" />
+      <entry key="H2" value="77.36895495321504" />
+      <entry key="H4" value="90.49454360385869" />
+      <entry key="D1" value="103.97702864487498" />
+      <entry key="W1" value="106.56093358900537" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS100" value="3.119973400153314E-229" />
+      <entry key="MS500" value="1.989895080217035E-46" />
+      <entry key="S2" value="3.755843992560551E-12" />
+      <entry key="S5" value="2.690809905961778E-5" />
+      <entry key="S10" value="0.005187301712799997" />
+      <entry key="S30" value="0.17310668390188416" />
+      <entry key="S60" value="0.4160957021842927" />
+      <entry key="M2" value="0.6581308334186995" />
+      <entry key="M5" value="1.3025691509383526" />
+      <entry key="M10" value="2.4954915707577374" />
+      <entry key="M15" value="3.5336368064115153" />
+      <entry key="M30" value="6.2220165262637455" />
+      <entry key="H1" value="9.635824442149335" />
+      <entry key="H2" value="12.5924303948861" />
+      <entry key="H4" value="14.57347243338646" />
+      <entry key="D1" value="16.56033073593022" />
+      <entry key="W1" value="16.93626428287689" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9888731811504103" />
-      <entry key="MS500" value="2.1071191823201847" />
-      <entry key="S2" value="4.117590226462632" />
-      <entry key="S5" value="5.881805104559372" />
-      <entry key="S10" value="8.456845704026613" />
-      <entry key="S30" value="14.402110366278034" />
-      <entry key="S60" value="17.770389800727667" />
-      <entry key="M2" value="20.083586067059304" />
-      <entry key="M5" value="21.74948588042397" />
-      <entry key="M10" value="22.35964230176826" />
-      <entry key="M15" value="22.56965112420646" />
-      <entry key="M30" value="22.783081076260412" />
-      <entry key="H1" value="22.891100118621686" />
-      <entry key="H2" value="22.94543941204558" />
-      <entry key="H4" value="22.972691976084427" />
-      <entry key="D1" value="22.995444805503336" />
-      <entry key="W1" value="22.99934916339187" />
+      <entry key="MS100" value="0.012958117903350655" />
+      <entry key="MS500" value="0.4193409531460793" />
+      <entry key="S2" value="0.9141852688533665" />
+      <entry key="S5" value="1.7243467959401502" />
+      <entry key="S10" value="2.972497076914536" />
+      <entry key="S30" value="5.744588772777129" />
+      <entry key="S60" value="7.367523486237755" />
+      <entry key="M2" value="8.600358785006586" />
+      <entry key="M5" value="12.349054565347918" />
+      <entry key="M10" value="19.891464583442755" />
+      <entry key="M15" value="26.503157676709847" />
+      <entry key="M30" value="44.14969842147674" />
+      <entry key="H1" value="68.09676655500274" />
+      <entry key="H2" value="89.95535096395007" />
+      <entry key="H4" value="105.06439880278785" />
+      <entry key="D1" value="120.53665475343847" />
+      <entry key="W1" value="123.49709444101228" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -100,27 +118,41 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
-    &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;F:\\Development\\AxiomCore\\fezex-studio-website\\node_modules\\typescript\\lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "js.debugger.nextJs.config.created.client": "true",
+    "js.debugger.nextJs.config.created.server": "true",
+    "last_opened_file_path": "F:/Development/AxiomCore/fezex-studio-website",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_interpreter_path": "node",
+    "nodejs_package_manager_path": "npm",
+    "npm.Next.js: server-side.executor": "Run",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "ts.external.directory.path": "F:\\Development\\AxiomCore\\fezex-studio-website\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
+  <component name="ReactDesignerToolWindowState">
+    <option name="myId2Visible">
+      <map>
+        <entry key="com.intellij.reactbuddy.reactComponents" value="false" />
+        <entry key="com.intellij.reactbuddy.reactInspector" value="false" />
+        <entry key="com.intellij.reactbuddy.storybook" value="false" />
+      </map>
+    </option>
+  </component>
   <component name="RunManager" selected="npm.Next.js: server-side">
     <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
       <method v="2" />
@@ -139,7 +171,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-WS-261.25134.101" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.348" />
       </set>
     </attachedChunks>
   </component>
@@ -153,6 +185,11 @@
       <workItem from="1793862077828" duration="1356000" />
       <workItem from="1793945746542" duration="764000" />
       <workItem from="1794005930230" duration="1302000" />
+      <workItem from="1796182967356" duration="3000" />
+      <workItem from="1796182986376" duration="610000" />
+      <workItem from="1796183770240" duration="249000" />
+      <workItem from="1796184038485" duration="1282000" />
+      <workItem from="1796189946651" duration="6197000" />
     </task>
     <task id="LOCAL-00001" summary="page under development">
       <option name="closed" value="true" />
@@ -162,7 +199,23 @@
       <option name="project" value="LOCAL" />
       <updated>1793945833944</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary=".gitignore update">
+      <option name="closed" value="true" />
+      <created>1796183100577</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796183100577</updated>
+    </task>
+    <task id="LOCAL-00003" summary=".gitignore update">
+      <option name="closed" value="true" />
+      <created>1796183933431</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796183933431</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -181,6 +234,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="page under development" />
-    <option name="LAST_COMMIT_MESSAGE" value="page under development" />
+    <MESSAGE value=".gitignore update" />
+    <option name="LAST_COMMIT_MESSAGE" value=".gitignore update" />
   </component>
 </project>

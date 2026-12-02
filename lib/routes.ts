@@ -13,4 +13,5 @@ export const ROUTE_PATHS = {
   SUPPORT: "/support",
   TEAM: "/team",
   TERMS_OF_SERVICE: "/tos",
+  SERVICES: "/services",
 } as const;

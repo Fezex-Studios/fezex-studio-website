@@ -1,4 +1,5 @@
 ﻿
+
 "use client";
 
 import { motion, useInView } from "framer-motion";
@@ -11,7 +12,7 @@ import {
     Code2,
     Mail,
     Package,
-    Workflow,
+    Server,
     Sparkles,
 } from "lucide-react";
 
@@ -30,9 +31,9 @@ const capabilities = [
         description: "Tools built for creators",
     },
     {
-        icon: Workflow,
-        title: "Reusable Systems",
-        description: "Less repetitive development",
+        icon: Server,
+        title: "Services",
+        description: "Game hosting & infrastructure",
     },
 ];
 
@@ -101,7 +102,7 @@ export default function Footer() {
                                         Fezex Studio
                                     </h2>
                                     <p className="text-xs tracking-wide text-muted-foreground">
-                                        SOFTWARE ENGINEERING
+                                        GAME TECHNOLOGY & INFRASTRUCTURE
                                     </p>
                                 </div>
 
@@ -113,16 +114,16 @@ export default function Footer() {
 
                             <div className="max-w-2xl space-y-3">
                                 <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                                    Build less infrastructure.
+                                    Build better games.
                                     <span className="block text-muted-foreground">
-                                        Create more games.
+                                        We help power what runs them.
                                     </span>
                                 </h3>
 
                                 <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
-                                    We build game kits, developer tools, and reusable
-                                    software that simplify the game development process.
-                                    Better foundations mean more time to focus on creating.
+                                    We build game kits and developer tools, and provide hosting
+                                    and infrastructure services that help developers
+                                    build, deploy, and operate their games.
                                 </p>
                             </div>
 
@@ -247,7 +248,7 @@ export default function Footer() {
                         </p>
 
                         <p className="text-xs text-muted-foreground">
-                            Engineered for game developers.
+                            Game technology, tools, and infrastructure for developers.
                         </p>
                     </div>
 

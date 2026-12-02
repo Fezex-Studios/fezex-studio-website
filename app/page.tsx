@@ -10,6 +10,7 @@ import {
     Code2,
     Package,
     Workflow,
+    Server,
     Terminal,
     Layers3,
     Puzzle,
@@ -23,6 +24,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import {ROUTE_PATHS} from "@/lib/routes";
 
 // ─── Animation Variants ──────────────────────────────────────
 
@@ -82,18 +84,19 @@ const products = [
         href: "/developer-tools",
         number: "02",
     },
+
     {
-        icon: Workflow,
-        category: "ENGINEERING",
-        title: "Reusable Systems",
+        icon: Server,
+        category: "HOSTING & INFRASTRUCTURE",
+        title: "Services",
         description:
-            "Modular software components and engineering solutions that reduce repetitive work and improve development foundations.",
+            "Reliable hosting and infrastructure solutions that help game developers deploy, operate, and scale their games.",
         features: [
-            "Modular architecture",
-            "Reusable components",
-            "Maintainable systems",
+            "Game server hosting",
+            "Backend and cloud infrastructure",
+            "Deployment and server management",
         ],
-        href: "/software",
+        href: ROUTE_PATHS.SERVICES,
         number: "03",
     },
 ];
@@ -199,8 +202,9 @@ export default function MainPage() {
                     className="mx-auto mt-7 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg"
                 >
                     Fezex Studio builds game kits, developer tools, and
-                    reusable software that simplify game development.
-                    Better foundations. More time to create.
+                    hosting solutions that help developers build, deploy,
+                    and operate their games.
+                    Better tools. Stronger infrastructure. More time to create.
                 </motion.p>
 
                 {/* Hero Actions */}
@@ -278,8 +282,8 @@ export default function MainPage() {
                                             label: "Developer Tools",
                                         },
                                         {
-                                            icon: Workflow,
-                                            label: "Systems",
+                                            icon: Server,
+                                            label: "Services",
                                         },
                                         {
                                             icon: Boxes,
@@ -336,9 +340,9 @@ export default function MainPage() {
                                             subtitle: "Development utilities",
                                         },
                                         {
-                                            icon: Workflow,
-                                            title: "Systems",
-                                            subtitle: "Reusable components",
+                                            icon: Server,
+                                            title: "Services",
+                                            subtitle: "Hosting & infrastructure",
                                         },
                                     ].map((entry, index) => {
                                         const Icon = entry.icon;
@@ -390,7 +394,7 @@ export default function MainPage() {
                     </div>
 
                     <p className="mt-4 text-center text-xs text-muted-foreground/60">
-                        Tools and foundations for the people who build games.
+                        Tools, technology, and infrastructure for the people who build games.
                     </p>
                 </motion.div>
 
@@ -428,21 +432,21 @@ export default function MainPage() {
                             variant="outline"
                             className="mb-5 border-primary/20 bg-primary/[0.07] text-primary"
                         >
-                            What We Build
+                            What We Offer
                         </Badge>
 
                         <h2 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
-                            Tools that make
+                            Everything to build
                             <span className="block text-muted-foreground">
-                                development simpler.
+                                and run better games.
                             </span>
                         </h2>
                     </div>
 
                     <p className="max-w-md text-sm leading-7 text-muted-foreground sm:text-base">
-                        From ready-to-use game foundations to practical
-                        development software, we create tools that help
-                        developers work more effectively.
+                        From ready-to-integrate game foundations and practical
+                        developer software to hosting and infrastructure, we
+                        provide solutions that support the entire development journey.
                     </p>
                 </motion.div>
 
@@ -705,9 +709,9 @@ export default function MainPage() {
                         </h2>
 
                         <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
-                            Explore our development tools, discover reusable
-                            systems, and see how Fezex Studio can help with
-                            your next game development project.
+                            Explore our game kits, discover developer tools,
+                            and find hosting and infrastructure services to
+                            support your next game development project.
                         </p>
 
                         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
