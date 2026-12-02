@@ -5,44 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6f5c7176-d23a-41b5-8b5c-7b6a09991144" name="Changes" comment=".gitignore update">
-      <change afterPath="$PROJECT_DIR$/app/channel-log/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/sign-in/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/sign-up/page.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/Navbar/userDropDown.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/profile/EditBannerBtn.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/profile/IncompleteProfileNudge.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/profile/ProfileBanner.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/profile/ProfileBio.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/profile/ProfileHeader.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/profile/ProfileSkeleton.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/profile/ShareButton.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/components/profile/edit-profile-sheet.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/hooks/testapi.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/hooks/useChangeEmail.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/hooks/useChangePassword.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/hooks/useProfile.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/interfaces/SanityImageType.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/auth-client.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/auth-server.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/framer-motion/fadeup.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/getInitials.helper.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/lib/sanity.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/middleware.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mock-data/ProfileDataForm.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mock-data/esportsNavData.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mock-data/protectedNavData.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/types/Profile/profileFormatData.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lib/account-navigation.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/documentation/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/resources/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/services/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/components/Navbar/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Navbar/Navbar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/components/checkout/AxiomCoreV2Checkout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/checkout/AxiomCoreV2Checkout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/lib/routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mock-data/footerData.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mock-data/footerData.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mock-data/primaryNavData.ts" beforeDir="false" afterPath="$PROJECT_DIR$/mock-data/primaryNavData.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/components/Navbar/userDropDown.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/components/Navbar/userDropDown.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,8 +22,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="TypeScript File" />
         <option value="TypeScript JSX File" />
+        <option value="TypeScript File" />
       </list>
     </option>
   </component>
@@ -82,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0000000146193049" />
-      <entry key="S60" value="1.0002705113457946" />
-      <entry key="M2" value="1.0378324365429343" />
-      <entry key="M5" value="1.970159561077256" />
-      <entry key="M10" value="4.946108413252919" />
-      <entry key="M15" value="9.21271768196844" />
-      <entry key="M30" value="30.023783224384722" />
-      <entry key="H1" value="76.55049532468048" />
-      <entry key="H2" value="139.9840430248185" />
-      <entry key="H4" value="199.01008564671628" />
-      <entry key="D1" value="275.3961656082951" />
-      <entry key="W1" value="292.09275289003546" />
+      <entry key="MS100" value="1.7517391880552434E-295" />
+      <entry key="MS500" value="1.1186491297986306E-59" />
+      <entry key="S2" value="1.828830568644685E-15" />
+      <entry key="S5" value="1.2731201412853856E-6" />
+      <entry key="S10" value="0.0011283264512557062" />
+      <entry key="S30" value="0.10468839920378951" />
+      <entry key="S60" value="0.34822752499039034" />
+      <entry key="M2" value="0.7632004894210735" />
+      <entry key="M5" value="1.6818352244856398" />
+      <entry key="M10" value="3.4101962582968204" />
+      <entry key="M15" value="6.148162588124814" />
+      <entry key="M30" value="21.91509486194845" />
+      <entry key="H1" value="64.13619145124842" />
+      <entry key="H2" value="128.19194448039252" />
+      <entry key="H4" value="191.224738221709" />
+      <entry key="D1" value="275.85398541481806" />
+      <entry key="W1" value="294.7061096984075" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.836734699307164E-197" />
-      <entry key="S5" value="2.926707368583096E-79" />
-      <entry key="S10" value="6.67314993115401E-40" />
-      <entry key="S30" value="1.3317655624106396E-13" />
-      <entry key="S60" value="5.132581680429783E-7" />
-      <entry key="M2" value="0.0010117631416617556" />
-      <entry key="M5" value="0.09605637010820788" />
-      <entry key="M10" value="0.44078673354730474" />
-      <entry key="M15" value="0.7514542027019917" />
-      <entry key="M30" value="1.5844787497059634" />
-      <entry key="H1" value="3.835343865420643" />
-      <entry key="H2" value="8.335643688222905" />
-      <entry key="H4" value="13.48516699186037" />
-      <entry key="D1" value="20.973223768065967" />
-      <entry key="W1" value="22.69720057220043" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000024243005547" />
+      <entry key="S5" value="1.0056732847813752" />
+      <entry key="S10" value="1.0753212107004082" />
+      <entry key="S30" value="1.422317518760065" />
+      <entry key="S60" value="1.6498596146562485" />
+      <entry key="M2" value="1.8061400077298502" />
+      <entry key="M5" value="1.9241127329571324" />
+      <entry key="M10" value="2.074244736162982" />
+      <entry key="M15" value="2.281031005965295" />
+      <entry key="M30" value="3.002368615061529" />
+      <entry key="H1" value="5.064997262888216" />
+      <entry key="H2" value="9.456753379574032" />
+      <entry key="H4" value="14.755719006223824" />
+      <entry key="D1" value="22.779920695026853" />
+      <entry key="W1" value="24.667201101168757" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="9.87059558572707E-12" />
-      <entry key="MS500" value="0.006293158523818363" />
-      <entry key="S2" value="0.28165480712431984" />
-      <entry key="S5" value="0.6024026409701724" />
-      <entry key="S10" value="0.776146017815058" />
-      <entry key="S30" value="0.9189978276051688" />
-      <entry key="S60" value="0.9589147388401291" />
-      <entry key="M2" value="1.0179260111922386" />
-      <entry key="M5" value="2.0563705982355036" />
-      <entry key="M10" value="5.378509873909999" />
-      <entry key="M15" value="9.95622253182595" />
-      <entry key="M30" value="31.601444212492204" />
-      <entry key="H1" value="80.37970278547637" />
-      <entry key="H2" value="148.31417105994532" />
-      <entry key="H4" value="212.49110417887067" />
-      <entry key="D1" value="296.3683580625312" />
-      <entry key="W1" value="314.7897948793365" />
+      <entry key="MS100" value="2.6341780319308776E-9" />
+      <entry key="MS500" value="0.019236631458514317" />
+      <entry key="S2" value="0.37242107764524374" />
+      <entry key="S5" value="0.6785533240947892" />
+      <entry key="S10" value="0.8916256700838697" />
+      <entry key="S30" value="1.4350388574560125" />
+      <entry key="S60" value="1.9278222471782585" />
+      <entry key="M2" value="2.520099032623497" />
+      <entry key="M5" value="3.5792145383102145" />
+      <entry key="M10" value="5.467514621045653" />
+      <entry key="M15" value="8.415653562415534" />
+      <entry key="M30" value="24.9076975286143" />
+      <entry key="H1" value="69.19350710889582" />
+      <entry key="H2" value="137.6423597891096" />
+      <entry key="H4" value="205.97582708892858" />
+      <entry key="D1" value="298.6327660323036" />
+      <entry key="W1" value="319.37313551607156" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -240,7 +206,7 @@
       <workItem from="1796184038485" duration="1282000" />
       <workItem from="1796189946651" duration="11505000" />
       <workItem from="1796202839066" duration="5395000" />
-      <workItem from="1796209579314" duration="2984000" />
+      <workItem from="1796209579314" duration="4249000" />
     </task>
     <task id="LOCAL-00001" summary="page under development">
       <option name="closed" value="true" />

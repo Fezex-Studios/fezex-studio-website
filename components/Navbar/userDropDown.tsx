@@ -3,6 +3,7 @@ import {ChevronDown, ChevronUp, LayoutDashboard, LogOut, LucideIcon, Settings, U
 import {ROUTE_PATHS} from "@/lib/routes";
 import {AnimatePresence, motion} from "framer-motion";
 import Link from "next/link";
+import { ACCOUNT_NAVIGATION } from "@/lib/account-navigation";
 
 export const UserDropdown = ({ username, logout }: { username: string; logout: () => void }) => {
     const [open, setOpen] = useState(false);
@@ -10,10 +11,7 @@ export const UserDropdown = ({ username, logout }: { username: string; logout: (
 
     const initials = username ? username.charAt(0).toUpperCase() : "U";
 
-    const menuItems: { label: string; icon: LucideIcon; path: string }[] = [
-        { label: "Dashboard", icon: LayoutDashboard, path: ROUTE_PATHS.ACCOUNT.DASHBOARD },
-        { label: "Settings",  icon: Settings,        path: ROUTE_PATHS.ACCOUNT?.SETTINGS || "/settings" },
-    ];
+
 
     useEffect(() => {
         const handler = (e: MouseEvent) => {
@@ -58,7 +56,7 @@ export const UserDropdown = ({ username, logout }: { username: string; logout: (
 
                         <div className="h-px bg-border/40 mb-1" />
 
-                        {menuItems.map(({ label, icon: Icon, path }) => (
+                        {ACCOUNT_NAVIGATION.map(({ label, icon: Icon, path }) => (
                             <Link
                                 key={label}
                                 href={path}

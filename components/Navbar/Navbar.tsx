@@ -7,8 +7,6 @@ import {
     Menu,
     X,
     LogOut,
-    UserCircle,
-    LayoutDashboard,
     Code2,
     ArrowUpRight,
 } from "lucide-react";
@@ -21,6 +19,7 @@ import { NavLink } from "@/components/Navbar/navLink";
 import { UserDropdown } from "@/components/Navbar/userDropDown";
 import { primaryNav } from "@/mock-data/primaryNavData";
 import { authClient } from "@/lib/auth-client";
+import {ACCOUNT_NAVIGATION} from "@/lib/account-navigation";
 
 // ─── Auth Hook ───────────────────────────────────────────────────────────────
 
@@ -141,13 +140,7 @@ const Navbar = () => {
 
     // ─── Account Navigation ──────────────────────────────────────────────────
 
-    const accountLinks = [
-        {
-            path: ROUTE_PATHS.ACCOUNT.DASHBOARD,
-            label: "Dashboard",
-            icon: LayoutDashboard,
-        },
-    ];
+
 
     // ─── Render ──────────────────────────────────────────────────────────────
 
@@ -347,7 +340,7 @@ const Navbar = () => {
                                                 </p>
 
                                                 <div className="space-y-0.5">
-                                                    {accountLinks.map((item) => {
+                                                    {ACCOUNT_NAVIGATION.map((item) => {
                                                         const Icon = item.icon;
 
                                                         return (
