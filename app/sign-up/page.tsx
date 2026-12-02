@@ -95,7 +95,7 @@ function SignUpForm() {
         }
 
         sessionStorage.setItem("verifyEmail", email);
-        router.push(ROUTE_PATHS.AUTH.VERIFY_EMAIL);
+        router.push(ROUTE_PATHS.ACCOUNT.DASHBOARD);
     };
 
     return (

@@ -4,7 +4,7 @@ import { emailOTPClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
     // ✅ This should be your Render backend URL in production
-    baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "http://localhost:3001",
+    baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001",
     plugins: [emailOTPClient()],
 
     // ✅ Add these for cross-domain cookie support

@@ -1,12 +1,14 @@
-﻿import { cache } from "react";
+﻿
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 const BACKEND_URL =
-    process.env.BETTER_AUTH_URL || "http://localhost:3001";
+    process.env.BETTER_AUTH_URL ||
+    process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
+    "http://localhost:3001";
 
 export const getSession = cache(async () => {
-    // Must remain outside the try/catch.
     const cookieStore = await cookies();
     const cookieString = cookieStore.toString();
 
@@ -14,9 +16,9 @@ export const getSession = cache(async () => {
         const res = await fetch(
             `${BACKEND_URL}/api/auth/get-session`,
             {
+                method: "GET",
                 headers: {
                     Cookie: cookieString,
-                    "Content-Type": "application/json",
                 },
                 cache: "no-store",
                 signal: AbortSignal.timeout(10000),
@@ -46,15 +48,7 @@ export async function requireAuth(options?: {
     }
 
     if (options?.requireEmailVerified && !session.user.emailVerified) {
-        const baseUrl =
-            process.env.NEXT_PUBLIC_APP_URL ||
-            process.env.NEXTJS_URL ||
-            "http://localhost:3000";
-
-        const verifyUrl = new URL("/verify-email", baseUrl);
-        verifyUrl.searchParams.set("email", session.user.email);
-
-        redirect(verifyUrl.toString());
+        redirect("/sign-in");
     }
 
     return session;
