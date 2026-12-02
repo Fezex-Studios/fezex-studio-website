@@ -1,9 +1,20 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+
+  async rewrites() {
+    return [
+      {
+        source: "/api/auth/:path*",
+        destination:
+            "https://fezex-studio-backend.onrender.com/api/auth/:path*",
+      },
+    ];
+  },
+
   turbopack: {
     rules: {
       "*.css": {

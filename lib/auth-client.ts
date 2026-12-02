@@ -1,14 +1,17 @@
-﻿// lib/auth-client.ts
+﻿
 import { createAuthClient } from "better-auth/react";
-import { emailOTPClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
-    // ✅ This should be your Render backend URL in production
-    baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001",
-    plugins: [emailOTPClient()],
+    // Use the Netlify domain so authentication requests
+    // go through the reverse proxy to the Render backend.
+    baseURL:
+        typeof window !== "undefined"
+            ? window.location.origin
+            : process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
 
-    // ✅ Add these for cross-domain cookie support
-    credentials: 'include',  // Required for cookies
+    fetchOptions: {
+        credentials: "include",
+    },
 });
 
 export const authUtils = {
@@ -29,8 +32,8 @@ export const authUtils = {
                 return null;
             }
 
-            // Check expiration
             const expiresAt = new Date(data.session.expiresAt);
+
             if (expiresAt < new Date()) {
                 await this.signOut();
                 return null;
@@ -44,26 +47,29 @@ export const authUtils = {
 
     async ensureValidSession() {
         const session = await this.getValidSession();
+
         if (!session) {
-            // ✅ Use window.location for client-side redirect
-            if (typeof window !== 'undefined') {
-                window.location.href = "/arsha/sign-in";
+            if (typeof window !== "undefined") {
+                window.location.href = "/sign-in";
             }
+
             return null;
         }
+
         return session;
     },
 
     async signOut() {
         try {
             await authClient.signOut();
-            // Clear any local storage/cookies
-            if (typeof window !== 'undefined') {
-                localStorage.clear();
-                sessionStorage.clear();
+
+            if (typeof window !== "undefined") {
+                // Don't clear all application storage.
+                // Better Auth handles its own session cookie.
+                window.location.href = "/sign-in";
             }
         } catch (error) {
-            console.error('Sign out error:', error);
+            console.error("Sign out error:", error);
         }
-    }
+    },
 };
