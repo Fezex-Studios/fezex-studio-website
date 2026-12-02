@@ -2,13 +2,11 @@
 
 import * as React from "react"
 import {useOwnProfile, useUpdateProfile} from "@/hooks/useProfile";
-import {useChangeEmail} from "@/hooks/useChangeEmail";
 import {useChangePassword} from "@/hooks/useChangePassword";
 
 export default function SettingsPage() {
     const {profile,loading,error,refetch} = useOwnProfile()
     const {save,saving,error:saveError} = useUpdateProfile()
-    const { step, loading: emailLoading, error: emailError, requestChange, confirmChange } = useChangeEmail()
     const { changePassword, loading: pwLoading, error: pwError, success: pwSuccess } = useChangePassword()
 
     const [newEmail, setNewEmail] = React.useState("")
