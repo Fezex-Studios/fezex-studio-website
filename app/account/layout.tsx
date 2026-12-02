@@ -26,7 +26,13 @@ export default function AccountLayout({
     return (
         <div className="min-h-screen bg-background text-foreground">
             <main className="flex min-h-screen flex-1 flex-col overflow-auto">
-                <Suspense fallback={<div className="min-h-screen" />}>
+                <Suspense
+                    fallback={
+                        <div className="flex min-h-screen items-center justify-center">
+                            Loading account...
+                        </div>
+                    }
+                >
                     <AuthenticatedAccount>
                         {children}
                     </AuthenticatedAccount>

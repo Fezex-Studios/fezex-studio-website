@@ -1,37 +1,36 @@
-﻿// lib/auth-server.ts
-import { cache } from "react";
+﻿import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-// ✅ Get the backend URL from environment
-const BACKEND_URL = process.env.BETTER_AUTH_URL || "http://localhost:3001";
+const BACKEND_URL =
+    process.env.BETTER_AUTH_URL || "http://localhost:3001";
 
 export const getSession = cache(async () => {
+    // Must remain outside the try/catch.
+    const cookieStore = await cookies();
+    const cookieString = cookieStore.toString();
+
     try {
-        const cookieStore = await cookies();
-
-        // ✅ Critical: Forward all cookies to the backend
-        const cookieString = cookieStore.toString();
-
-        const res = await fetch(`${BACKEND_URL}/api/auth/get-session`, {
-            headers: {
-                'Cookie': cookieString,  // ✅ Case-sensitive header
-                'Content-Type': 'application/json',
-            },
-            // ✅ Don't cache session data too aggressively
-            cache: 'no-store',
-            // ✅ Longer timeout for production
-            signal: AbortSignal.timeout(10000),
-        });
+        const res = await fetch(
+            `${BACKEND_URL}/api/auth/get-session`,
+            {
+                headers: {
+                    Cookie: cookieString,
+                    "Content-Type": "application/json",
+                },
+                cache: "no-store",
+                signal: AbortSignal.timeout(10000),
+            }
+        );
 
         if (!res.ok) {
-            console.error('Session fetch failed:', res.status);
+            console.error("Session fetch failed:", res.status);
             return null;
         }
 
-        return res.json();
+        return await res.json();
     } catch (error) {
-        console.error('Session fetch error:', error);
+        console.error("Session fetch error:", error);
         return null;
     }
 });
@@ -43,16 +42,18 @@ export async function requireAuth(options?: {
     const session = await getSession();
 
     if (!session?.user) {
-        redirect(options?.redirectTo || "/arsha/sign-in");
+        redirect(options?.redirectTo || "/sign-in");
     }
 
     if (options?.requireEmailVerified && !session.user.emailVerified) {
-        const baseUrl = process.env.NEXT_PUBLIC_APP_URL ||
+        const baseUrl =
+            process.env.NEXT_PUBLIC_APP_URL ||
             process.env.NEXTJS_URL ||
             "http://localhost:3000";
 
-        const verifyUrl = new URL("/arsha/verify-email", baseUrl);
+        const verifyUrl = new URL("/verify-email", baseUrl);
         verifyUrl.searchParams.set("email", session.user.email);
+
         redirect(verifyUrl.toString());
     }
 
