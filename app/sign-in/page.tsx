@@ -8,6 +8,10 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
 import { ROUTE_PATHS } from "@/lib/routes";
+import {
+    TurnstileWidget,
+    type TurnstileWidgetHandle,
+} from "@/components/auth/TurnstileWidget";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -38,6 +42,8 @@ function SignInForm() {
 
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const turnstileRef = React.useRef<TurnstileWidgetHandle>(null);
 
     const [verificationRequired, setVerificationRequired] =
         useState(false);
@@ -84,6 +90,10 @@ function SignInForm() {
         setError("");
         setResendMessage("");
         setVerificationRequired(false);
+        if (!turnstileToken) {
+            setError("Complete the security check before signing in.");
+            return;
+        }
         setLoading(true);
 
         try {
@@ -91,13 +101,14 @@ function SignInForm() {
                 await authClient.signIn.email({
                     email: email.trim().toLowerCase(),
                     password,
+                }, {
+                    headers: { "x-captcha-response": turnstileToken },
                 });
 
             if (signInError) {
-                if (
-                    signInError.status === 403 ||
-                    signInError.code === "EMAIL_NOT_VERIFIED"
-                ) {
+                // Only the error code identifies an unverified email: the
+                // captcha plugin also answers 403 when verification fails.
+                if (signInError.code === "EMAIL_NOT_VERIFIED") {
                     setVerificationRequired(true);
                     setError(
                         "Your email address hasn't been verified yet. Please check your inbox or request a new verification email."
@@ -122,6 +133,7 @@ function SignInForm() {
             );
         } finally {
             setLoading(false);
+            turnstileRef.current?.reset();
         }
     };
 
@@ -321,10 +333,16 @@ function SignInForm() {
                                 </div>
                             </div>
 
+                            <TurnstileWidget
+                                ref={turnstileRef}
+                                action="login"
+                                onToken={setTurnstileToken}
+                            />
+
                             <Button
                                 type="submit"
                                 className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg hover:shadow-xl transition-all duration-300"
-                                disabled={loading}
+                                disabled={loading || !turnstileToken}
                                 size="lg"
                             >
                                 {loading ? (
@@ -365,7 +383,7 @@ function SignInForm() {
                         <Separator />
 
                         <div className="text-sm text-center text-muted-foreground">
-                            Don't have an account?{" "}
+                            Don&apos;t have an account?{" "}
                             <Link
                                 href={ROUTE_PATHS.AUTH.SIGN_UP}
                                 className="text-primary hover:underline font-semibold"

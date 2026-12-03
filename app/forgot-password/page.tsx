@@ -1,10 +1,14 @@
 ﻿// app/arsha/forgot-password/betterauthtesting.tsx
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
+import {
+    TurnstileWidget,
+    type TurnstileWidgetHandle,
+} from "@/components/auth/TurnstileWidget";
 
 // shadcn/ui components
 import { Button } from "@/components/ui/button";
@@ -29,6 +33,8 @@ export default function ForgotPasswordPage() {
     const [email, setEmail] = useState("");
     const [status, setStatus] = useState<{ type: "success" | "error" | "info"; message: string } | null>(null);
     const [loading, setLoading] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
     async function handleRequest() {
         if (!email) {
@@ -36,13 +42,23 @@ export default function ForgotPasswordPage() {
             return;
         }
 
+        if (!turnstileToken) {
+            setStatus({ type: "error", message: "Complete the security check and try again." });
+            return;
+        }
+
         setLoading(true);
         setStatus(null);
 
-        const { error } = await authClient.emailOtp.requestPasswordReset({ email });
+        const { error } = await authClient.emailOtp.requestPasswordReset(
+            { email },
+            { headers: { "x-captcha-response": turnstileToken } }
+        );
 
         if (error) {
             setStatus({ type: "error", message: error.message || "Failed to send reset code" });
+            // Turnstile tokens are single-use, so get a fresh one for the retry.
+            turnstileRef.current?.reset();
         } else {
             setStatus({
                 type: "success",
@@ -178,9 +194,16 @@ export default function ForgotPasswordPage() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.4 }}
                         >
+                            <div className="mb-4 flex justify-center">
+                                <TurnstileWidget
+                                    ref={turnstileRef}
+                                    action="reset"
+                                    onToken={setTurnstileToken}
+                                />
+                            </div>
                             <Button
                                 onClick={handleRequest}
-                                disabled={loading}
+                                disabled={loading || !turnstileToken}
                                 className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg hover:shadow-xl transition-all duration-300"
                                 size="lg"
                             >

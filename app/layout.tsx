@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Script from "next/script";
 import {
   Bebas_Neue,
   DM_Sans,
@@ -103,6 +104,8 @@ export default function RootLayout({
         "font-sans"
       )}
     >
+
+
       <body className="flex min-h-full flex-col">
         <QueryProvider>
           <ThemeProvider
@@ -124,6 +127,10 @@ export default function RootLayout({
             <Toaster />
           </ThemeProvider>
         </QueryProvider>
+        <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            strategy="afterInteractive"
+        />
       </body>
     </html>
   );

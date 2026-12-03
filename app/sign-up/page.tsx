@@ -8,6 +8,10 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { authClient } from "@/lib/auth-client";
 import { ROUTE_PATHS } from "@/lib/routes";
+import {
+    TurnstileWidget,
+    type TurnstileWidgetHandle,
+} from "@/components/auth/TurnstileWidget";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -45,6 +49,8 @@ function SignUpForm() {
 
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const turnstileRef = React.useRef<TurnstileWidgetHandle>(null);
 
     const [verificationPending, setVerificationPending] = useState(false);
     const [resending, setResending] = useState(false);
@@ -118,6 +124,11 @@ function SignUpForm() {
             return;
         }
 
+        if (!turnstileToken) {
+            setError("Complete the security check before creating your account.");
+            return;
+        }
+
         setError("");
         setResendMessage("");
         setLoading(true);
@@ -134,6 +145,8 @@ function SignUpForm() {
                     email: email.trim().toLowerCase(),
                     password,
                     callbackURL,
+                }, {
+                    headers: { "x-captcha-response": turnstileToken },
                 });
 
             if (signUpError) {
@@ -154,6 +167,7 @@ function SignUpForm() {
             );
         } finally {
             setLoading(false);
+            turnstileRef.current?.reset();
         }
     };
 
@@ -217,7 +231,7 @@ function SignUpForm() {
                             </CardTitle>
 
                             <CardDescription className="text-base">
-                                We've processed your registration. Check your
+                                We&apos;ve processed your registration. Check your
                                 inbox for a verification link to activate your
                                 Fezex Studio account.
                             </CardDescription>
@@ -238,7 +252,7 @@ function SignUpForm() {
                                 <AlertDescription>
                                     The verification link expires after one
                                     hour. Check your spam or junk folder if
-                                    you don't see it.
+                                    you don&apos;t see it.
                                 </AlertDescription>
                             </Alert>
 
@@ -293,7 +307,7 @@ function SignUpForm() {
 
                         <CardFooter className="justify-center">
                             <p className="text-xs text-muted-foreground text-center">
-                                If you didn't create this account, you can
+                                If you didn&apos;t create this account, you can
                                 safely ignore this email.
                             </p>
                         </CardFooter>
@@ -530,10 +544,16 @@ function SignUpForm() {
                                 )}
                             </div>
 
+                            <TurnstileWidget
+                                ref={turnstileRef}
+                                action="signup"
+                                onToken={setTurnstileToken}
+                            />
+
                             <Button
                                 type="submit"
                                 className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg hover:shadow-xl transition-all duration-300"
-                                disabled={loading}
+                                disabled={loading || !turnstileToken}
                                 size="lg"
                             >
                                 {loading ? (
