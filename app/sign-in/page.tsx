@@ -21,27 +21,35 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+
 import {
     Loader2,
     LogIn,
     Mail,
     Lock,
     AlertCircle,
+    CheckCircle2,
 } from "lucide-react";
 import { Separator } from "@base-ui/react";
 
 function SignInForm() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+
+    const [verificationRequired, setVerificationRequired] =
+        useState(false);
+
+    const [resending, setResending] = useState(false);
+    const [resendMessage, setResendMessage] = useState("");
 
     const router = useRouter();
     const searchParams = useSearchParams();
 
     const from = searchParams.get("from");
 
-    // Check whether the user already has an active session.
     useEffect(() => {
         let cancelled = false;
 
@@ -49,9 +57,7 @@ function SignInForm() {
             try {
                 const { data } = await authClient.getSession();
 
-                if (cancelled || !data?.user) {
-                    return;
-                }
+                if (cancelled || !data?.user) return;
 
                 router.replace(
                     from ?? ROUTE_PATHS.ACCOUNT.DASHBOARD
@@ -76,28 +82,38 @@ function SignInForm() {
         if (loading) return;
 
         setError("");
+        setResendMessage("");
+        setVerificationRequired(false);
         setLoading(true);
 
         try {
             const { error: signInError } =
                 await authClient.signIn.email({
-                    email,
+                    email: email.trim().toLowerCase(),
                     password,
                 });
 
             if (signInError) {
+                if (
+                    signInError.status === 403 ||
+                    signInError.code === "EMAIL_NOT_VERIFIED"
+                ) {
+                    setVerificationRequired(true);
+                    setError(
+                        "Your email address hasn't been verified yet. Please check your inbox or request a new verification email."
+                    );
+                    return;
+                }
+
                 setError(
-                    signInError.message ?? "Invalid credentials"
+                    signInError.message ?? "Invalid email or password."
                 );
                 return;
             }
 
-            // Login successful: redirect to the requested page
-            // or the account dashboard by default.
             router.replace(
                 from ?? ROUTE_PATHS.ACCOUNT.DASHBOARD
             );
-
         } catch (err) {
             setError(
                 err instanceof Error
@@ -109,10 +125,49 @@ function SignInForm() {
         }
     };
 
+    const handleResendVerification = async () => {
+        if (!email || resending) return;
+
+        setResending(true);
+        setError("");
+        setResendMessage("");
+
+        try {
+            const callbackURL = new URL(
+                ROUTE_PATHS.ACCOUNT.DASHBOARD,
+                window.location.origin
+            ).toString();
+
+            const { error: resendError } =
+                await authClient.sendVerificationEmail({
+                    email: email.trim().toLowerCase(),
+                    callbackURL,
+                });
+
+            if (resendError) {
+                setError(
+                    resendError.message ??
+                    "Unable to resend the verification email."
+                );
+                return;
+            }
+
+            setResendMessage(
+                "If this account requires verification, a new email has been sent. Check your inbox and spam folder."
+            );
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : "Unable to resend the verification email."
+            );
+        } finally {
+            setResending(false);
+        }
+    };
+
     return (
         <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background via-background to-muted/50">
-
-            {/* Animated background */}
             <div className="fixed inset-0 overflow-hidden pointer-events-none">
                 <motion.div
                     className="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl"
@@ -135,7 +190,6 @@ function SignInForm() {
                 className="w-full max-w-md relative z-10"
             >
                 <Card className="border-2 shadow-2xl backdrop-blur-sm bg-background/95">
-
                     <CardHeader className="space-y-1 text-center">
                         <motion.div
                             initial={{ scale: 0 }}
@@ -195,6 +249,15 @@ function SignInForm() {
                                     </motion.div>
                                 )}
                             </AnimatePresence>
+
+                            {resendMessage && (
+                                <Alert>
+                                    <CheckCircle2 className="h-4 w-4" />
+                                    <AlertDescription>
+                                        {resendMessage}
+                                    </AlertDescription>
+                                </Alert>
+                            )}
 
                             <div className="space-y-2">
                                 <Label
@@ -265,6 +328,28 @@ function SignInForm() {
                                     "Sign In"
                                 )}
                             </Button>
+
+                            {verificationRequired && (
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className="w-full"
+                                    onClick={handleResendVerification}
+                                    disabled={resending || !email}
+                                >
+                                    {resending ? (
+                                        <>
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                            Sending verification email...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Mail className="mr-2 h-4 w-4" />
+                                            Resend verification email
+                                        </>
+                                    )}
+                                </Button>
+                            )}
                         </form>
                     </CardContent>
 
@@ -281,7 +366,6 @@ function SignInForm() {
                             </Link>
                         </div>
                     </CardFooter>
-
                 </Card>
             </motion.div>
         </div>

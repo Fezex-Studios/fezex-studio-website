@@ -1,9 +1,7 @@
-﻿
-import { createAuthClient } from "better-auth/react";
+﻿import { createAuthClient } from "better-auth/react";
+import { emailOTPClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
-    // Use the Netlify domain so authentication requests
-    // go through the reverse proxy to the Render backend.
     baseURL:
         typeof window !== "undefined"
             ? window.location.origin
@@ -12,6 +10,10 @@ export const authClient = createAuthClient({
     fetchOptions: {
         credentials: "include",
     },
+
+    plugins: [
+        emailOTPClient(),
+    ],
 });
 
 export const authUtils = {
@@ -64,8 +66,6 @@ export const authUtils = {
             await authClient.signOut();
 
             if (typeof window !== "undefined") {
-                // Don't clear all application storage.
-                // Better Auth handles its own session cookie.
                 window.location.href = "/sign-in";
             }
         } catch (error) {

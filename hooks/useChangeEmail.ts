@@ -1,50 +1,39 @@
-﻿
-import * as React from "react";
-import { changeEmail as changeEmailRequest } from "@/hooks/testapi";
+﻿// hooks/useChangeEmail.ts
+import * as React from "react"
+import { authClient } from "@/lib/auth-client"
 
 export function useChangeEmail() {
-    const [loading, setLoading] = React.useState(false);
-    const [error, setError] = React.useState<string | null>(null);
-    const [success, setSuccess] = React.useState<string | null>(null);
+    const [step, setStep] = React.useState<"idle" | "otp-sent" | "done">("idle")
+    const [loading, setLoading] = React.useState(false)
+    const [error, setError] = React.useState<string | null>(null)
 
-    const changeEmail = React.useCallback(
-        async (newEmail: string, currentPassword: string) => {
-            setLoading(true);
-            setError(null);
-            setSuccess(null);
+    const requestChange = React.useCallback(async (newEmail: string) => {
+        setLoading(true)
+        setError(null)
+        try {
+            const { error } = await authClient.emailOtp.requestEmailChange({ newEmail })
+            if (error) throw new Error(error.message)
+            setStep("otp-sent")
+        } catch (err) {
+            setError(err instanceof Error ? err.message : "Something went wrong")
+        } finally {
+            setLoading(false)
+        }
+    }, [])
 
-            try {
-                const result = await changeEmailRequest(
-                    newEmail,
-                    currentPassword
-                );
+    const confirmChange = React.useCallback(async (newEmail: string, otp: string) => {
+        setLoading(true)
+        setError(null)
+        try {
+            const { error } = await authClient.emailOtp.changeEmail({ newEmail, otp })
+            if (error) throw new Error(error.message)
+            setStep("done")
+        } catch (err) {
+            setError(err instanceof Error ? err.message : "Something went wrong")
+        } finally {
+            setLoading(false)
+        }
+    }, [])
 
-                setSuccess(result.message || "Email updated successfully.");
-
-                return result;
-            } catch (err) {
-                const message =
-                    err instanceof Error
-                        ? err.message
-                        : "Unable to change email.";
-
-                setError(message);
-                return null;
-            } finally {
-                setLoading(false);
-            }
-        },
-        []
-    );
-
-    return {
-        changeEmail,
-        loading,
-        error,
-        success,
-        clearMessages: () => {
-            setError(null);
-            setSuccess(null);
-        },
-    };
+    return { step, loading, error, requestChange, confirmChange }
 }
