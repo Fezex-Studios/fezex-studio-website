@@ -6,6 +6,7 @@ import * as React from "react";
 import { useOwnProfile } from "@/hooks/useProfile";
 import { useChangePassword } from "@/hooks/useChangePassword";
 import { useChangeEmail } from "@/hooks/useChangeEmail";
+import { authClient } from "@/lib/auth-client";
 
 export default function SettingsPage() {
     const {
@@ -23,14 +24,16 @@ export default function SettingsPage() {
     } = useChangePassword();
 
     const {
-        changeEmail,
+        step,
         loading: emailLoading,
         error: emailError,
-        success: emailSuccess,
+        requestChange,
+        confirmChange,
     } = useChangeEmail();
+    const { data: session } = authClient.useSession();
 
     const [newEmail, setNewEmail] = React.useState("");
-    const [emailPassword, setEmailPassword] = React.useState("");
+    const [otp, setOtp] = React.useState("");
 
     const [currentPassword, setCurrentPassword] = React.useState("");
     const [newPassword, setNewPassword] = React.useState("");
@@ -51,15 +54,23 @@ export default function SettingsPage() {
         );
     }
 
-    async function handleEmailChange() {
-        const result = await changeEmail(
+    async function handleEmailRequest() {
+        if (!newEmail.trim()) return;
+
+        await requestChange(newEmail.trim());
+    }
+
+    async function handleEmailConfirmation() {
+        if (!newEmail.trim() || !otp.trim()) return;
+
+        const result = await confirmChange(
             newEmail.trim(),
-            emailPassword
+            otp.trim()
         );
 
         if (result) {
             setNewEmail("");
-            setEmailPassword("");
+            setOtp("");
             await refetch();
         }
     }
@@ -110,6 +121,10 @@ export default function SettingsPage() {
                             <p className="text-sm text-white/50">
                                 Current name: {profile?.displayName}
                             </p>
+
+                            <p className="text-sm text-white/50">
+                                Current email: {session?.user.email ?? "Loading ..."}
+                            </p>
                         </section>
 
                         {/* Email change */}
@@ -120,52 +135,120 @@ export default function SettingsPage() {
                                 </h2>
 
                                 <p className="text-sm text-white/40 mt-1">
-                                    Enter your new email address and confirm
-                                    your current password.
+                                    {step === "idle" &&
+                                        "Enter your new email address. We'll send you a verification code."}
+
+                                    {step === "otp-sent" &&
+                                        `Enter the verification code sent to ${newEmail}.`}
+
+                                    {step === "done" &&
+                                        "Your email address has been successfully updated."}
                                 </p>
                             </div>
 
-                            <input
-                                type="email"
-                                autoComplete="email"
-                                className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 w-full outline-none focus:border-primary"
-                                placeholder="new-email@example.com"
-                                value={newEmail}
-                                onChange={(e) =>
-                                    setNewEmail(e.target.value)
-                                }
-                            />
+                            {step === "idle" && (
+                                <>
+                                    <input
+                                        type="email"
+                                        autoComplete="email"
+                                        className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 w-full outline-none focus:border-primary"
+                                        placeholder="new-email@example.com"
+                                        value={newEmail}
+                                        onChange={(e) =>
+                                            setNewEmail(e.target.value)
+                                        }
+                                    />
 
-                            <input
-                                type="password"
-                                autoComplete="current-password"
-                                className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 w-full outline-none focus:border-primary"
-                                placeholder="Current password"
-                                value={emailPassword}
-                                onChange={(e) =>
-                                    setEmailPassword(e.target.value)
-                                }
-                            />
+                                    <button
+                                        type="button"
+                                        onClick={handleEmailRequest}
+                                        disabled={
+                                            emailLoading ||
+                                            !newEmail.trim()
+                                        }
+                                        className="bg-primary rounded-xl px-4 py-2 disabled:opacity-50"
+                                    >
+                                        {emailLoading
+                                            ? "Sending code..."
+                                            : "Send Verification Code"}
+                                    </button>
+                                </>
+                            )}
 
-                            <button
-                                type="button"
-                                onClick={handleEmailChange}
-                                disabled={
-                                    emailLoading ||
-                                    !newEmail.trim() ||
-                                    !emailPassword
-                                }
-                                className="bg-primary rounded-xl px-4 py-2 disabled:opacity-50"
-                            >
-                                {emailLoading
-                                    ? "Updating..."
-                                    : "Update Email"}
-                            </button>
+                            {step === "otp-sent" && (
+                                <>
+                                    <input
+                                        type="text"
+                                        inputMode="numeric"
+                                        autoComplete="one-time-code"
+                                        maxLength={6}
+                                        className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 w-full outline-none focus:border-primary tracking-[0.4em]"
+                                        placeholder="Enter OTP"
+                                        value={otp}
+                                        onChange={(e) =>
+                                            setOtp(
+                                                e.target.value.replace(
+                                                    /\D/g,
+                                                    ""
+                                                )
+                                            )
+                                        }
+                                    />
 
-                            {emailSuccess && (
-                                <p className="text-green-500 text-sm">
-                                    {emailSuccess}
-                                </p>
+                                    <button
+                                        type="button"
+                                        onClick={handleEmailConfirmation}
+                                        disabled={
+                                            emailLoading ||
+                                            !otp.trim()
+                                        }
+                                        className="bg-primary rounded-xl px-4 py-2 disabled:opacity-50"
+                                    >
+                                        {emailLoading
+                                            ? "Verifying..."
+                                            : "Verify Email"}
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={handleEmailRequest}
+                                        disabled={emailLoading}
+                                        className="text-sm text-white/50 hover:text-white"
+                                    >
+                                        Resend verification code
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setOtp("");
+                                            setNewEmail("");
+                                            // The hook has no reset method,
+                                            // so reload the page to restart.
+                                            window.location.reload();
+                                        }}
+                                        disabled={emailLoading}
+                                        className="text-sm text-white/50 hover:text-white"
+                                    >
+                                        Cancel
+                                    </button>
+                                </>
+                            )}
+
+                            {step === "done" && (
+                                <div className="space-y-3">
+                                    <p className="text-green-500 text-sm">
+                                        Email updated successfully!
+                                    </p>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => window.location.reload()}
+                                        className="text-sm text-white/60 hover:text-white"
+                                    >
+                                        Done
+                                    </button>
+                                </div>
                             )}
 
                             {emailError && (
