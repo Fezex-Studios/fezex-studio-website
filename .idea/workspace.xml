@@ -5,8 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6f5c7176-d23a-41b5-8b5c-7b6a09991144" name="Changes" comment=".gitignore update">
+      <change afterPath="$PROJECT_DIR$/app/email-verified/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/forgot-password/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/reset-password/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/account/settings/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/account/settings/page.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hooks/useChangeEmail.ts" beforeDir="false" afterPath="$PROJECT_DIR$/hooks/useChangeEmail.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/sign-in/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/sign-in/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/sign-up/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/sign-up/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hooks/useChangePassword.ts" beforeDir="false" afterPath="$PROJECT_DIR$/hooks/useChangePassword.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,8 +26,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="TypeScript JSX File" />
         <option value="TypeScript File" />
+        <option value="TypeScript JSX File" />
       </list>
     </option>
   </component>
@@ -46,23 +52,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0004575911942168" />
-      <entry key="MS500" value="1.5668968281094804" />
-      <entry key="S2" value="4.466628413785358" />
-      <entry key="S5" value="6.666715012064572" />
-      <entry key="S10" value="8.11068865093236" />
-      <entry key="S30" value="10.101051113617675" />
-      <entry key="S60" value="10.931573287166064" />
-      <entry key="M2" value="11.431124685180635" />
-      <entry key="M5" value="11.763402048670308" />
-      <entry key="M10" value="11.880218906813031" />
-      <entry key="M15" value="11.923873174506559" />
-      <entry key="M30" value="12.154434890169096" />
-      <entry key="H1" value="13.492992770972567" />
-      <entry key="H2" value="21.684062607176056" />
-      <entry key="H4" value="59.45623697831634" />
-      <entry key="D1" value="234.9534798095147" />
-      <entry key="W1" value="306.04326835332387" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.000000000117408" />
+      <entry key="M2" value="1.000032128901862" />
+      <entry key="M5" value="1.075303836324862" />
+      <entry key="M10" value="2.160005838797594" />
+      <entry key="M15" value="3.958740242755767" />
+      <entry key="M30" value="8.710253883734108" />
+      <entry key="H1" value="14.2360159854138" />
+      <entry key="H2" value="24.150589445446975" />
+      <entry key="H4" value="60.313228873601304" />
+      <entry key="D1" value="238.70287416420877" />
+      <entry key="W1" value="314.0630256271116" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -70,37 +76,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="5.937804026709837E-128" />
-      <entry key="S60" value="2.436760970368213E-64" />
-      <entry key="M2" value="1.5610128027560229E-32" />
-      <entry key="M5" value="1.8939241678221214E-13" />
-      <entry key="M10" value="4.3519239349628155E-7" />
-      <entry key="M15" value="5.742787403045004E-5" />
-      <entry key="M30" value="0.007606556309648694" />
-      <entry key="H1" value="0.10191543824216918" />
-      <entry key="H2" value="0.799398362176574" />
-      <entry key="H4" value="3.9848989958717183" />
-      <entry key="D1" value="19.347438644260972" />
-      <entry key="W1" value="25.737511899524254" />
+      <entry key="S30" value="1.7908212892750563E-155" />
+      <entry key="S60" value="4.2318096475090355E-78" />
+      <entry key="M2" value="2.0571362734415606E-39" />
+      <entry key="M5" value="3.3520093769724755E-16" />
+      <entry key="M10" value="1.8308493718881964E-8" />
+      <entry key="M15" value="6.94656790378354E-6" />
+      <entry key="M30" value="0.0026455249257509943" />
+      <entry key="H1" value="0.06010379061618202" />
+      <entry key="H2" value="0.6138951430937284" />
+      <entry key="H4" value="3.492068784541364" />
+      <entry key="D1" value="18.926387313912095" />
+      <entry key="W1" value="25.65673878523268" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.454135409573381E-4" />
-      <entry key="MS500" value="0.671906475643264" />
-      <entry key="S2" value="3.7974552996212196" />
-      <entry key="S5" value="6.19899388694586" />
-      <entry key="S10" value="7.745814670020293" />
-      <entry key="S30" value="9.880256053767514" />
-      <entry key="S60" value="10.79649587859035" />
-      <entry key="M2" value="11.355819451654103" />
-      <entry key="M5" value="11.731167445140809" />
-      <entry key="M10" value="11.863726975587353" />
-      <entry key="M15" value="11.912847188321383" />
-      <entry key="M30" value="12.1563732672579" />
-      <entry key="H1" value="13.59177667127682" />
-      <entry key="H2" value="22.48132634749024" />
-      <entry key="H4" value="63.43906403366749" />
-      <entry key="D1" value="254.29982139880065" />
-      <entry key="W1" value="331.7805795668697" />
+      <entry key="MS100" value="2.293756711948269E-4" />
+      <entry key="MS500" value="0.18711537334908643" />
+      <entry key="S2" value="0.6576992818093191" />
+      <entry key="S5" value="0.8456895167124381" />
+      <entry key="S10" value="0.9196137867128995" />
+      <entry key="S30" value="0.9724527105296661" />
+      <entry key="S60" value="0.9861301692784278" />
+      <entry key="M2" value="0.9930729808944313" />
+      <entry key="M5" value="1.072451675272499" />
+      <entry key="M10" value="2.157882251988152" />
+      <entry key="M15" value="3.9564236891635787" />
+      <entry key="M30" value="8.710402721668073" />
+      <entry key="H1" value="14.2939948630586" />
+      <entry key="H2" value="24.762701010079102" />
+      <entry key="H4" value="63.803408281772455" />
+      <entry key="D1" value="257.62817578388916" />
+      <entry key="W1" value="339.71956256244295" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -114,34 +120,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
-    &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;F:/Development/AxiomCore/fezex-studio-website&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;npm.Next.js: server-side.executor&quot;: &quot;Run&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;F:\\Development\\AxiomCore\\fezex-studio-website\\node_modules\\typescript\\lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "js.debugger.nextJs.config.created.client": "true",
+    "js.debugger.nextJs.config.created.server": "true",
+    "last_opened_file_path": "F:/Development/AxiomCore/fezex-studio-website/app/account/reset-password",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_interpreter_path": "node",
+    "nodejs_package_manager_path": "npm",
+    "npm.Next.js: server-side.executor": "Run",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "ts.external.directory.path": "F:\\Development\\AxiomCore\\fezex-studio-website\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="ReactDesignerToolWindowState">
     <option name="myId2Visible">
       <map>
@@ -153,13 +159,14 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="F:\Development\AxiomCore\fezex-studio-website\app\account\reset-password" />
+      <recent name="F:\Development\AxiomCore\fezex-studio-website\app\account\forgot-password" />
       <recent name="F:\Development\AxiomCore\fezex-studio-website" />
       <recent name="F:\Development\AxiomCore\fezex-studio-website\app\fezex-account" />
       <recent name="F:\Development\AxiomCore\fezex-studio-website\lib" />
-      <recent name="F:\Development\AxiomCore\fezex-studio-website\types" />
-      <recent name="F:\Development\AxiomCore\fezex-studio-website\components\profile" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="F:\Development\AxiomCore\fezex-studio-website\app" />
       <recent name="F:\Development\AxiomCore\fezex-studio-website\components\Navbar" />
       <recent name="F:\Development\AxiomCore\fezex-studio-website\components" />
       <recent name="F:\Development\AxiomCore\fezex-studio-website\mock-data" />
@@ -205,7 +212,7 @@
       <workItem from="1796189946651" duration="11505000" />
       <workItem from="1796202839066" duration="5395000" />
       <workItem from="1796209579314" duration="13720000" />
-      <workItem from="1796259173041" duration="2819000" />
+      <workItem from="1796259173041" duration="6490000" />
     </task>
     <task id="LOCAL-00001" summary="page under development">
       <option name="closed" value="true" />

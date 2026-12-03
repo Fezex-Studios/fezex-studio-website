@@ -123,11 +123,17 @@ function SignUpForm() {
         setLoading(true);
 
         try {
+            const callbackURL = new URL(
+                "/email-verified",
+                window.location.origin
+            ).toString();
+
             const { error: signUpError } =
                 await authClient.signUp.email({
                     name: name.trim(),
                     email: email.trim().toLowerCase(),
                     password,
+                    callbackURL,
                 });
 
             if (signUpError) {
@@ -160,7 +166,7 @@ function SignUpForm() {
 
         try {
             const callbackURL = new URL(
-                ROUTE_PATHS.ACCOUNT.DASHBOARD,
+                ROUTE_PATHS.AUTH.SIGN_IN,
                 window.location.origin
             ).toString();
 

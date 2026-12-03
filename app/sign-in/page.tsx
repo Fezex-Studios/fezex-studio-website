@@ -134,7 +134,7 @@ function SignInForm() {
 
         try {
             const callbackURL = new URL(
-                ROUTE_PATHS.ACCOUNT.DASHBOARD,
+                ROUTE_PATHS.AUTH.SIGN_IN,
                 window.location.origin
             ).toString();
 
@@ -294,6 +294,14 @@ function SignInForm() {
                                     <Lock className="h-4 w-4" />
                                     Password
                                 </Label>
+                                <div className="flex justify-end">
+                                    <Link
+                                        href="/forgot-password"
+                                        className="text-sm text-primary hover:underline font-medium"
+                                    >
+                                        Forgot password?
+                                    </Link>
+                                </div>
 
                                 <div className="relative">
                                     <Input
